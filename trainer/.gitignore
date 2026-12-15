@@ -1,0 +1,6 @@
+/build/
+*.tar.gz
+/build-*/
+/dist/
+/out/
+/.vs/

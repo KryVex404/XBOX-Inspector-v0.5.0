@@ -1,0 +1,11 @@
+target/
+target-*/
+build/
+*.pdb
+# Built pieces the launcher embeds (made by the build steps in docs/BUILDING.md)
+crates/xbs-app/assets/xbs-core.exe
+crates/xbs-app/assets/xbs-core-files.pack.gz
+crates/xbs-app/assets/xbs_shim.dll
+crates/xbs-app/assets/dstorage/*.dll
+crates/xbs-app/assets/mods/trainer/gta6master.dll
+Inspector.exe

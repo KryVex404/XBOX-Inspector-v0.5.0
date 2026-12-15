@@ -1,0 +1,79 @@
+# GTAVI Master for vodka
+
+**English** | [简体中文](docs/README.zh-CN.md) | [Deutsch](docs/README.de.md) | [Français](docs/README.fr.md) | [Español](docs/README.es.md) | [Italiano](docs/README.it.md) | [Português (Brasil)](docs/README.pt-BR.md) | [Nederlands](docs/README.nl.md) | [日本語](docs/README.ja.md) | [العربية](docs/README.ar.md)
+
+A single-player GTA VI trainer for Windows x64 that runs with the [vodka](https://github.com/skuza-oss/vodka) (larp) and [VIctory](https://github.com/Marvisak/VIctory) runners. It targets the Scarlett `1.0.2.1` build. This is a fork of [oakboat/gta6master](https://github.com/oakboat/gta6master), adapted for vodka.
+
+## Quick start
+
+1. Start `vodka.exe` and load Story Mode.
+2. Run `gta6master.exe`. Keep `gta6master.dll` and `gta6master-cli.exe` in the same folder.
+3. The trainer injects itself into `vodka.exe` automatically. To pick a window yourself, turn off **Options > Auto-inject into vodka.exe**, select the window, and click **Inject DLL**.
+4. In the game, press **Insert** or **Home** to open the menu. Press **Esc** or click **X** to close it.
+5. To remove the trainer without closing the game, click **Unload DLL** or just close `gta6master.exe`. Closing the loader unloads the trainer from every game it injected.
+
+Inject into `vodka.exe`, not `vodka-launcher.exe`. While the menu is open, the game stops reading your keyboard and mouse.
+
+## What's new in this fork
+
+- **Favorites.** Click the ☆ star next to an option to add it to favorites. A **Favorites** tab appears once you have at least one.
+- **Turn on favorites at startup.** In the Favorites tab, check **Turn on favorite options automatically when the trainer starts**. After the game is ready, your favorite options switch on one at a time.
+- **Auto-inject.** The loader injects into `vodka.exe` as soon as it finds it. It waits until the game has been running for about 15 seconds. If you unload the trainer manually, it is not injected again into the same game window.
+- **Pause while the menu is open.** Turn on **Options > Pause the game (Esc) before showing the trainer** in the loader. Opening the trainer with its hotkey presses Esc in the game first, and closing the menu presses Esc again to resume. Use it only when the game is not already paused, or the Esc resumes it.
+- **Automatic updates.** The loader checks GitHub for a new release when it starts. If one is available it asks before installing. It checks the download, unloads the trainer, replaces its files and restarts. Turn this off with **Options > Check for updates at startup**, or check by hand with **Options > Check for updates now**. If you decline a version, it is not offered again at startup.
+- **More languages.** English, Simplified Chinese, German, French, Spanish, Italian, Brazilian Portuguese, Dutch, Japanese and Arabic.
+- **Unload on close.** Closing `gta6master.exe` unloads the trainer from the games it injected.
+- **Trainer icon.** The programs use the GTA VI icon with a red "T" badge.
+- The menu keys avoid vodka's F5–F10 hotkeys: **Insert**/**Home** open the menu and **End** teleports to the waypoint. You can change them in **Settings**.
+- **God mode** checkbox in the Health section, and **Infinite ammo (all weapons)** on the Weapons tab.
+
+## Features
+
+| Tab | Highlights |
+| --- | --- |
+| Player | God mode, health and armour, unlimited stamina, wanted level and never wanted, noclip, fast run, invisibility, no ragdoll, one-shot kill, teleport gun |
+| Attributes | Character ranks, criminal record, relationships and cash |
+| Vehicle | Spawn from 329 models, repair and auto-repair, boost, nitro, bulletproof tyres, infinite fuel, doors, lights, extras, speedometer overlay |
+| Weapons | Get and equip weapons, weapon collections, ammo refill and infinite ammo |
+| Map | Waypoint teleport and auto-teleport, saved locations, coordinates, undo teleport |
+| World | Time and weather control, slow motion, traffic and pedestrian density, blackout, nearby-area actions |
+| Scripts | Your own Lua tabs and automations |
+| Settings | Language, menu keys and the waypoint key |
+
+The interface is available in English, Simplified Chinese, German, French, Spanish, Italian, Brazilian Portuguese, Dutch, Japanese and Arabic. By default it follows your Windows display language and falls back to English. To pick another one, use **Language** in the loader. Your choice, favorites and settings are saved for your Windows account.
+
+## Lua scripts
+
+Put `.lua` files in `%LOCALAPPDATA%\gta6master\scripts` and click **Reload scripts** on the **Scripts** tab. Scripts can add tabs, switch trainer options, call game Natives and read memory. See the [Lua scripting reference](docs/lua-scripting.md) and the [examples](examples/).
+
+## Command line
+
+```powershell
+.\gta6master-cli.exe list
+.\gta6master-cli.exe attach <PID>
+.\gta6master-cli.exe detach <PID>
+```
+
+## Troubleshooting
+
+- Logs are in `%LOCALAPPDATA%\gta6master\logs\gta6master-<PID>.log`. The **Logs** tab shows the latest messages.
+- If options stay greyed out, the game is still loading. Wait a moment. The trainer keeps retrying for a few minutes after injection.
+- Many features have not been fully tested in game. Please report anything that misbehaves.
+
+## Building
+
+You need Visual Studio with the C++ desktop workload and CMake 3.24 or later.
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel
+ctest --test-dir build -C Release --output-on-failure
+```
+
+The programs are written to `build\bin\Release`. GitHub Actions also builds a Release ZIP for every push to `main`.
+
+## Credits
+
+- **[oakboat/gta6master](https://github.com/oakboat/gta6master)** by oakboat and contributors is the original trainer. Almost everything here comes from that project. Please star and support it.
+- **[vodka](https://github.com/skuza-oss/vodka)** and **[VIctory](https://github.com/Marvisak/VIctory)** are the runners the trainer works with.
+- **[Dear ImGui](https://github.com/ocornut/imgui)**, **[MinHook](https://github.com/TsudaKageyu/minhook)** and **[Lua](https://www.lua.org/)** are used under their own licenses, which are included in the release ZIP.
